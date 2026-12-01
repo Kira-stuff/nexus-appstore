@@ -15,8 +15,7 @@
   "exposable": true,
   "dynamic_config": true,
   "supported_architectures": [
-    "amd64",
-    "arm64"
+    "amd64"
   ],
   "min_tipi_version": "4.5.0",
   "form_fields": [
