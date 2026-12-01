@@ -1,0 +1,47 @@
+# NEXUS — application RunTipi (format docker-compose.yml + x-runtipi, schema_version 2).
+# Traefik : le service principal (is_main) est routé automatiquement par RunTipi ; aucun
+# label ni port publié n'est nécessaire. NEXUS est sans état : ses données sont dans
+# Supabase, aucun volume ${APP_DATA_DIR} n'est requis.
+services:
+  nexus:
+    image: ${NEXUS_IMAGE}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      NEXUS_PUBLIC_URL: ${APP_PROTOCOL}://${APP_DOMAIN}
+      SUPABASE_URL: ${NEXUS_SUPABASE_URL}
+      SUPABASE_PUBLISHABLE_KEY: ${NEXUS_SUPABASE_PUBLISHABLE_KEY}
+      SUPABASE_SECRET_KEY: ${NEXUS_SUPABASE_SECRET_KEY}
+      NEXUS_SCHEDULER: ${NEXUS_SCHEDULER}
+      CRON_SECRET: ${NEXUS_CRON_SECRET}
+      NEXUS_ALLOWED_EMAILS: ${NEXUS_ALLOWED_EMAILS}
+      GITHUB_TOKEN: ${NEXUS_GITHUB_TOKEN}
+      NEXUS_LOG_LEVEL: ${NEXUS_LOG_LEVEL}
+      # Un seul proxy de confiance : le Traefik de RunTipi.
+      NEXUS_TRUSTED_PROXIES: "1"
+      TZ: ${TZ}
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 6s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+
+x-runtipi:
+  schema_version: 2

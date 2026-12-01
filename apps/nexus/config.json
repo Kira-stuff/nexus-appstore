@@ -1,0 +1,99 @@
+{
+  "name": "NEXUS",
+  "id": "nexus",
+  "available": true,
+  "short_desc": "Personal Intelligence Hub : veille IA et cybersécurité centralisée.",
+  "author": "NEXUS",
+  "port": 8487,
+  "categories": [
+    "utilities"
+  ],
+  "description": "NEXUS centralise vos flux RSS/Atom, blogs et chaînes YouTube dans une interface sombre organisée par domaines de veille, avec une bibliothèque de sources vérifiées et un module Discovery (GitHub, pages Web). Nécessite un projet Supabase (Cloud ou auto-hébergé).",
+  "tipi_version": 1,
+  "version": "0.1.0",
+  "source": "https://github.com/Kira-stuff/nexus",
+  "exposable": true,
+  "dynamic_config": true,
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "min_tipi_version": "4.5.0",
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Image Docker",
+      "hint": "Image privée publiée par le dépôt NEXUS (ghcr.io/kira-stuff/nexus:<version>). Le serveur doit être connecté à ghcr.io (docker login, jeton read:packages).",
+      "required": true,
+      "default": "ghcr.io/kira-stuff/nexus:0.1.0",
+      "env_variable": "NEXUS_IMAGE"
+    },
+    {
+      "type": "text",
+      "label": "URL Supabase",
+      "hint": "Ex. https://<ref>.supabase.co, ou l'URL de votre Supabase auto-hébergé.",
+      "placeholder": "https://xxxx.supabase.co",
+      "required": true,
+      "regex": "^https?://[^\\s]+$",
+      "pattern_error": "URL http(s) attendue",
+      "env_variable": "NEXUS_SUPABASE_URL"
+    },
+    {
+      "type": "text",
+      "label": "Clé Supabase publishable (anon)",
+      "hint": "Clé soumise aux politiques RLS.",
+      "required": true,
+      "env_variable": "NEXUS_SUPABASE_PUBLISHABLE_KEY"
+    },
+    {
+      "type": "password",
+      "label": "Clé Supabase secret (service_role)",
+      "hint": "Reste dans le conteneur, jamais envoyée au navigateur.",
+      "required": true,
+      "env_variable": "NEXUS_SUPABASE_SECRET_KEY"
+    },
+    {
+      "type": "text",
+      "label": "Tâches de fond (internal, external ou off)",
+      "hint": "internal (recommandé) : le conteneur lance la collecte. external : pg_cron appelle /api/cron/* et exige le secret ci-dessous.",
+      "required": false,
+      "default": "internal",
+      "regex": "^(internal|external|off)$",
+      "pattern_error": "internal, external ou off",
+      "env_variable": "NEXUS_SCHEDULER"
+    },
+    {
+      "type": "random",
+      "label": "Secret des tâches planifiées",
+      "min": 48,
+      "encoding": "base64",
+      "required": false,
+      "env_variable": "NEXUS_CRON_SECRET"
+    },
+    {
+      "type": "text",
+      "label": "Emails autorisés à créer un compte",
+      "hint": "Facultatif, séparés par des virgules. Vide : inscription selon la configuration Supabase.",
+      "required": false,
+      "env_variable": "NEXUS_ALLOWED_EMAILS"
+    },
+    {
+      "type": "password",
+      "label": "Jeton GitHub (facultatif)",
+      "hint": "Jeton sans aucune permission : Discovery passe de 10 à 30 recherches par minute.",
+      "required": false,
+      "env_variable": "NEXUS_GITHUB_TOKEN"
+    },
+    {
+      "type": "text",
+      "label": "Niveau de journalisation (debug, info, warn, error)",
+      "required": false,
+      "default": "info",
+      "regex": "^(debug|info|warn|error)$",
+      "pattern_error": "debug, info, warn ou error",
+      "env_variable": "NEXUS_LOG_LEVEL"
+    }
+  ],
+  "created_at": 1796140800000,
+  "updated_at": 1796140800000
+}
