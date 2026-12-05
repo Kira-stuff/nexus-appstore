@@ -9,8 +9,8 @@
     "utilities"
   ],
   "description": "NEXUS centralise vos flux RSS/Atom, blogs et chaînes YouTube dans une interface sombre organisée par domaines de veille, avec une bibliothèque de sources vérifiées et un module Discovery (GitHub, pages Web). Nécessite un projet Supabase (Cloud ou auto-hébergé).",
-  "tipi_version": 3,
-  "version": "0.2.0",
+  "tipi_version": 4,
+  "version": "0.3.0",
   "source": "https://github.com/Kira-stuff/nexus",
   "exposable": true,
   "dynamic_config": true,
@@ -24,7 +24,7 @@
       "label": "Image Docker",
       "hint": "Image privée publiée par le dépôt NEXUS (ghcr.io/kira-stuff/nexus:<version>). Le serveur doit être connecté à ghcr.io (docker login, jeton read:packages).",
       "required": true,
-      "default": "ghcr.io/kira-stuff/nexus:0.2.0",
+      "default": "ghcr.io/kira-stuff/nexus:0.3.0",
       "env_variable": "NEXUS_IMAGE"
     },
     {
