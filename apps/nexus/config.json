@@ -9,8 +9,8 @@
     "utilities"
   ],
   "description": "NEXUS centralise vos flux RSS/Atom, blogs et chaînes YouTube dans une interface sombre organisée par domaines de veille, avec une bibliothèque de sources vérifiées et un module Discovery (GitHub, pages Web). Nécessite un projet Supabase (Cloud ou auto-hébergé).",
-  "tipi_version": 1,
-  "version": "0.1.0",
+  "tipi_version": 2,
+  "version": "0.2.0",
   "source": "https://github.com/Kira-stuff/nexus",
   "exposable": true,
   "dynamic_config": true,
@@ -24,7 +24,7 @@
       "label": "Image Docker",
       "hint": "Image privée publiée par le dépôt NEXUS (ghcr.io/kira-stuff/nexus:<version>). Le serveur doit être connecté à ghcr.io (docker login, jeton read:packages).",
       "required": true,
-      "default": "ghcr.io/kira-stuff/nexus:0.1.0",
+      "default": "ghcr.io/kira-stuff/nexus:0.2.0",
       "env_variable": "NEXUS_IMAGE"
     },
     {
@@ -72,7 +72,7 @@
     {
       "type": "text",
       "label": "Emails autorisés à créer un compte",
-      "hint": "Facultatif, séparés par des virgules. Vide : inscription selon la configuration Supabase.",
+      "hint": "Séparés par des virgules : inscription et accès (comptes hors liste refusés). Vide : tout compte Supabase. Obligatoire avant une clé IA, avec l'inscription Supabase désactivée.",
       "required": false,
       "env_variable": "NEXUS_ALLOWED_EMAILS"
     },
@@ -82,6 +82,50 @@
       "hint": "Jeton sans aucune permission : Discovery passe de 10 à 30 recherches par minute.",
       "required": false,
       "env_variable": "NEXUS_GITHUB_TOKEN"
+    },
+    {
+      "type": "password",
+      "label": "Clé OpenAI (facultatif)",
+      "hint": "Active les résumés, explications et traductions. Vide : NEXUS fonctionne sans IA.",
+      "required": false,
+      "env_variable": "OPENAI_API_KEY"
+    },
+    {
+      "type": "password",
+      "label": "Clé Anthropic (facultatif)",
+      "hint": "Fournisseur IA alternatif.",
+      "required": false,
+      "env_variable": "ANTHROPIC_API_KEY"
+    },
+    {
+      "type": "password",
+      "label": "Clé Google Gemini (facultatif)",
+      "hint": "Fournisseur IA alternatif.",
+      "required": false,
+      "env_variable": "GOOGLE_GENERATIVE_AI_API_KEY"
+    },
+    {
+      "type": "text",
+      "label": "URL du serveur IA local (facultatif)",
+      "hint": "Serveur compatible OpenAI (Ollama, LM Studio, vLLM…), ex. http://192.168.1.10:11434/v1. Réseau local autorisé : fixée par l'administrateur uniquement.",
+      "required": false,
+      "regex": "^(https?://[^\\s]+)?$",
+      "pattern_error": "URL http(s) attendue",
+      "env_variable": "NEXUS_AI_LOCAL_BASE_URL"
+    },
+    {
+      "type": "password",
+      "label": "Clé du serveur IA local (facultatif)",
+      "hint": "Seulement si votre serveur local exige une clé.",
+      "required": false,
+      "env_variable": "NEXUS_AI_LOCAL_API_KEY"
+    },
+    {
+      "type": "number",
+      "label": "Plafond mensuel de tokens IA par utilisateur (facultatif)",
+      "hint": "Entier ; plafond d'instance prioritaire sur le réglage de chaque utilisateur (0 désactive l'IA). Vide : pas de plafond d'instance (1 000 000 par utilisateur par défaut).",
+      "required": false,
+      "env_variable": "NEXUS_AI_MONTHLY_TOKEN_CAP"
     },
     {
       "type": "text",
