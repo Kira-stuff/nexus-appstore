@@ -9,7 +9,7 @@
     "utilities"
   ],
   "description": "NEXUS centralise vos flux RSS/Atom, blogs et chaînes YouTube dans une interface sombre organisée par domaines de veille, avec une bibliothèque de sources vérifiées et un module Discovery (GitHub, pages Web). Nécessite un projet Supabase (Cloud ou auto-hébergé).",
-  "tipi_version": 2,
+  "tipi_version": 3,
   "version": "0.2.0",
   "source": "https://github.com/Kira-stuff/nexus",
   "exposable": true,
@@ -49,7 +49,8 @@
       "label": "Clé Supabase secret (service_role)",
       "hint": "Reste dans le conteneur, jamais envoyée au navigateur.",
       "required": true,
-      "env_variable": "NEXUS_SUPABASE_SECRET_KEY"
+      "env_variable": "NEXUS_SUPABASE_SECRET_KEY",
+      "max": 512
     },
     {
       "type": "text",
@@ -81,28 +82,32 @@
       "label": "Jeton GitHub (facultatif)",
       "hint": "Jeton sans aucune permission : Discovery passe de 10 à 30 recherches par minute.",
       "required": false,
-      "env_variable": "NEXUS_GITHUB_TOKEN"
+      "env_variable": "NEXUS_GITHUB_TOKEN",
+      "max": 512
     },
     {
       "type": "password",
       "label": "Clé OpenAI (facultatif)",
       "hint": "Active les résumés, explications et traductions. Vide : NEXUS fonctionne sans IA.",
       "required": false,
-      "env_variable": "OPENAI_API_KEY"
+      "env_variable": "OPENAI_API_KEY",
+      "max": 512
     },
     {
       "type": "password",
       "label": "Clé Anthropic (facultatif)",
       "hint": "Fournisseur IA alternatif.",
       "required": false,
-      "env_variable": "ANTHROPIC_API_KEY"
+      "env_variable": "ANTHROPIC_API_KEY",
+      "max": 512
     },
     {
       "type": "password",
       "label": "Clé Google Gemini (facultatif)",
       "hint": "Fournisseur IA alternatif.",
       "required": false,
-      "env_variable": "GOOGLE_GENERATIVE_AI_API_KEY"
+      "env_variable": "GOOGLE_GENERATIVE_AI_API_KEY",
+      "max": 512
     },
     {
       "type": "text",
@@ -118,7 +123,8 @@
       "label": "Clé du serveur IA local (facultatif)",
       "hint": "Seulement si votre serveur local exige une clé.",
       "required": false,
-      "env_variable": "NEXUS_AI_LOCAL_API_KEY"
+      "env_variable": "NEXUS_AI_LOCAL_API_KEY",
+      "max": 512
     },
     {
       "type": "number",
